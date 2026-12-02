@@ -88,6 +88,17 @@
 	concmpi \bottom, \value
 .endm
 
+# cmpoz -> compare ordinal with zero 
+.macro cmpoz src
+	cmpo 0, \src
+.endm
+
+.macro cmpiz src
+	cmpi 0, \src
+.endm
+
+
+
 # --------------------------------------
 # bit manipulation operations
 # --------------------------------------
@@ -96,22 +107,6 @@
 	alterbit \destbitpos, \dest, \dest
 .endm
 
-.macro branch_if_msb_set src, targ
-	bbs 31, \src, \targ
-.endm
-
-.macro branch_if_msb_clear src, targ
-	bbc 31, \src, \targ
-.endm
-
-
-.macro branch_if_lsb_set src, targ
-	bbs 0, \src, \targ
-.endm
-
-.macro branch_if_lsb_clear src, targ
-	bbc 0, \src, \targ
-.endm
 
 # four address version of extract, the normal version of extract overwrites src/dest which isn't always desired
 .macro extract4 bitpos, len, src, dest
@@ -131,12 +126,30 @@
 .endm
 
 # --------------------------------------
+# math operations
+# --------------------------------------
+
+# make a given number even
+.macro mkeven src, dest
+	clrbit 0, \src, \dest
+.endm
+
+.macro mkodd src, dest
+	setbit 0, \src, \dest
+.endm
+
+# --------------------------------------
 # misc operations
 # --------------------------------------
 
 # retrieve the contents of the arithmetic controls
 .macro getac dest
 	modac 0, 0, \dest
+.endm
+
+.macro getcc dest
+	getac \dest
+	and 0b111, \dest, \dest
 .endm
 
 .macro setac src, dest, tmp=r3
@@ -153,3 +166,72 @@
 	modtc 0, 0, \dest
 .endm
 
+# --------------------------------------
+# branch operations
+# --------------------------------------
+
+.macro branch_if_msb_set src, targ
+	bbs 31, \src, \targ
+.endm
+
+.macro branch_if_msb_clear src, targ
+	bbc 31, \src, \targ
+.endm
+
+
+.macro branch_if_lsb_set src, targ
+	bbs 0, \src, \targ
+.endm
+
+.macro branch_if_lsb_clear src, targ
+	bbc 0, \src, \targ
+.endm
+
+.macro cmpobez src, targ
+	cmpobe 0, \src, \targ
+.endm
+
+.macro cmpobnez src, targ
+	cmpobne 0, \src, \targ
+.endm
+
+.macro cmpobgz src, targ
+	cmpobg 0, \src, \targ
+.endm
+
+.macro cmpobgez src, targ
+	cmpobge 0, \src, \targ
+.endm
+
+.macro cmpoblz src, targ
+	cmpobl 0, \src, \targ
+.endm
+
+.macro cmpoblez src, targ
+	cmpoble 0, \src, \targ
+.endm
+
+# cmpib*z forms that make sense
+.macro cmpibez src, targ
+	cmpibe 0, \src, \targ
+.endm
+
+.macro cmpibnez src, targ
+	cmpibne 0, \src, \targ
+.endm
+
+.macro cmpibgz src, targ
+	cmpibg 0, \src, \targ
+.endm
+
+.macro cmpibgez src, targ
+	cmpibge 0, \src, \targ
+.endm
+
+.macro cmpiblz src, targ
+	cmpibl 0, \src, \targ
+.endm
+
+.macro cmpiblez src, targ
+	cmpible 0, \src, \targ
+.endm
