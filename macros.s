@@ -30,9 +30,16 @@
 # 2. Atomically load from this aligned memory address into a temporary (let's call it temp)
 # 3. Perform instruction specific operation that manipulates temp and saves the result into temp2.
 # 4. temp2 is atomically written to the aligned memory address
-# 5. temp is saved to the src/dst register
+# 5. temp is saved to the dest (or src/dest) register
 
-# atadd has the formula: temp2 = temp + src
+# instruction: atadd addr, src, dest
+# formula: (+ temp src)
+# cycle count: 17
+
+# instruction: atmod addr, mask, src/dest
+# formula: (or (and src/dest mask) 
+# 			   (and temp (not mask)))
+# cycle count: 20
 
 # atomic increment - load a value from memory atomically, increment it, 
 # and then atomically write it back. 
