@@ -1,0 +1,56 @@
+# instruction_set960
+# Copyright (c) 2026-2027, Joshua Scoggins
+# All rights reserved.
+# 
+# Redistribution and use in source and binary forms, with or without
+# modification, are permitted provided that the following conditions are met:
+#     * Redistributions of source code must retain the above copyright
+#       notice, this list of conditions and the following disclaimer.
+#     * Redistributions in binary form must reproduce the above copyright
+#       notice, this list of conditions and the following disclaimer in the
+#       documentation and/or other materials provided with the distribution.
+# 
+# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+# ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+# WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+# DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR 
+# ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+# (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+# LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+# ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+# (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+# SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+.macro transferbit src, srcbitpos, dest, destbitpos
+	chkbit \srcbitpos, \src
+	alterbit \destbitpos, \dest, \dest
+.endm
+
+# atomic increment - load a value from memory atomically, increment it, 
+# and then atomically write it back. 
+# The original value is saved in the destination register
+.macro atincr addr, dest
+	atadd \addr, 1, \dest
+.endm
+
+# atomic load - load a value from memory atomically and then write that same value back into memory
+.macro atload addr, dest
+	atadd \addr, 0, \dest
+.endm
+	
+# atomic swap - swap the contents of a register with the data at a given memory address
+# uses a temporary register (default is r3) to hold the necessary mask
+.macro atswap addr, src_dest, tmp=r3
+	ldconst 0xFFFFFFFF, \tmp
+	atmod \addr, \tmp, \src_dest
+.endm
+
+# it is possible to do atomic byte stores but it has to be very carefully planned
+# ldconst 0xFF, r3
+# atmod \addr, r3, \src/dst
+# 
+# This sequence would save only the lowest byte atomically to memory and get the old value back
+
+# then this sequence would be the next byte in the aligned word
+# ldconst 0x0000FF00, r3 
+# atmod \addr, r3, \src/dst 
