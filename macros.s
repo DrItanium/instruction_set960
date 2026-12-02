@@ -21,6 +21,10 @@
 # (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 # SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+# --------------------------------------
+# atomic operations
+# --------------------------------------
+
 # atomic increment - load a value from memory atomically, increment it, 
 # and then atomically write it back. 
 # The original value is saved in the destination register
@@ -50,6 +54,10 @@
 # ldconst 0x0000FF00, r3 
 # atmod \addr, r3, \src/dst 
 
+# --------------------------------------
+# comparison operations
+# --------------------------------------
+
 # twixto -> ordinal form of twixt which checks to see if a given value is between a bottom and top value
 # modifies condition code register
 .macro twixto bottom, value, top
@@ -64,7 +72,9 @@
 	concmpi \bottom, \value
 .endm
 
+# --------------------------------------
 # bit manipulation operations
+# --------------------------------------
 .macro transferbit src, srcbitpos, dest, destbitpos
 	chkbit \srcbitpos, \src
 	alterbit \destbitpos, \dest, \dest
