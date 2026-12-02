@@ -235,3 +235,83 @@
 .macro cmpiblez src, targ
 	cmpible 0, \src, \targ
 .endm
+
+# merged cmpr and branch target
+.macro cmprbo src1, src2, targ
+	cmpr \src1, \src2
+	bo \targ
+.endm
+
+.macro cmprbno src1, src2, targ
+	cmpr \src1, \src2
+	bno \targ
+.endm
+
+.macro cmprbe src1, src2, targ
+	cmpr \src1, \src2
+	be \targ
+.endm
+
+.macro cmprbne src1, src2, targ
+	cmpr \src1, \src2
+	bne \targ
+.endm
+
+.macro cmprbl src1, src2, targ
+	cmpr \src1, \src2
+	bl \targ
+.endm
+
+.macro cmprble src1, src2, targ
+	cmpr \src1, \src2
+	ble \targ
+.endm
+.macro cmprbg src1, src2, targ
+	cmpr \src1, \src2
+	bg \targ
+.endm
+
+.macro cmprbge src1, src2, targ
+	cmpr \src1, \src2
+	bge \targ
+.endm
+
+# merged cmprl and branch target
+.macro cmprlbo src1, src2, targ
+	cmprl \src1, \src2
+	bo \targ
+.endm
+
+.macro cmprlbno src1, src2, targ
+	cmprl \src1, \src2
+	bno \targ
+.endm
+
+.macro cmprlbe src1, src2, targ
+	cmprl \src1, \src2
+	be \targ
+.endm
+
+.macro cmprlbne src1, src2, targ
+	cmprl \src1, \src2
+	bne \targ
+.endm
+
+.macro cmprlbl src1, src2, targ
+	cmprl \src1, \src2
+	bl \targ
+.endm
+
+.macro cmprlble src1, src2, targ
+	cmprl \src1, \src2
+	ble \targ
+.endm
+.macro cmprlbg src1, src2, targ
+	cmprl \src1, \src2
+	bg \targ
+.endm
+
+.macro cmprlbge src1, src2, targ
+	cmprl \src1, \src2
+	bge \targ
+.endm
