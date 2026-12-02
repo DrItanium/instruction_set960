@@ -96,3 +96,60 @@
 	alterbit \destbitpos, \dest, \dest
 .endm
 
+.macro branch_if_msb_set src, targ
+	bbs 31, \src, \targ
+.endm
+
+.macro branch_if_msb_clear src, targ
+	bbc 31, \src, \targ
+.endm
+
+
+.macro branch_if_lsb_set src, targ
+	bbs 0, \src, \targ
+.endm
+
+.macro branch_if_lsb_clear src, targ
+	bbc 0, \src, \targ
+.endm
+
+# four address version of extract, the normal version of extract overwrites src/dest which isn't always desired
+.macro extract4 bitpos, len, src, dest
+	mov \src, \dest
+	extract \bitpos, \len, \dest
+.endm
+
+# fault operations that are a little goofy but still something that may be useful
+.macro fault_if_bit_set bitpos, src
+	chkbit \bitpos, \src
+	faulto
+.endm
+
+.macro fault_if_bit_clear bitpos, src
+	chkbit \bitpos, \src
+	faultno
+.endm
+
+# --------------------------------------
+# misc operations
+# --------------------------------------
+
+# retrieve the contents of the arithmetic controls
+.macro getac dest
+	modac 0, 0, \dest
+.endm
+
+.macro setac src, dest, tmp=r3
+	ldconst 0xFFFFFFFF, \tmp
+	modac \tmp, \src, \dest
+.endm
+
+
+.macro getpc dest
+	modpc 0, 0, \dest
+.endm
+
+.macro gettc dest
+	modtc 0, 0, \dest
+.endm
+
