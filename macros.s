@@ -24,6 +24,15 @@
 # --------------------------------------
 # atomic operations
 # --------------------------------------
+# the i960 provides two atomic operations: atadd, atmod
+# The two instructions have the following generic form:
+# 1. Align memory address to 4-byte boundaries
+# 2. Atomically load from this aligned memory address into a temporary (let's call it temp)
+# 3. Perform instruction specific operation that manipulates temp and saves the result into temp2.
+# 4. temp2 is atomically written to the aligned memory address
+# 5. temp is saved to the src/dst register
+
+# atadd has the formula: temp2 = temp + src
 
 # atomic increment - load a value from memory atomically, increment it, 
 # and then atomically write it back. 
